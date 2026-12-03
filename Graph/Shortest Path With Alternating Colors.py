@@ -11,27 +11,32 @@ class Solution:
         graph = defaultdict(list)
 
         for u, v in redEdges:
-            graph[u].append((v, "red"))
-        for u, v in blueEdges:
-            graph[u].append((v, "blue"))
+            graph[u].append((v, "R"))
 
-        queue = deque([(0, "red", 0), (0, "blue", 0)])
-        visited = {(0, "red"), (0, "blue")}
-        answer = [-1] * n
-        answer[0] = 0
+        for u, v in blueEdges:
+            graph[u].append((v, "B"))
+
+        ans = [-1] * n
+        ans[0] = 0
+
+        queue = deque([(0, None, 0)])
+        visited = {(0, None)}
 
         while queue:
-            node, last_color, steps = queue.popleft()
+            node, last_color, dist = queue.popleft()
 
-            for neighbor, current_color in graph[node]:
-                state = (neighbor, current_color)
-                if current_color == last_color or state in visited:
+            for nei, color in graph[node]:
+                if color == last_color:
+                    continue
+
+                state = (nei, color)
+                if state in visited:
                     continue
 
                 visited.add(state)
-                next_steps = steps + 1
-                if answer[neighbor] == -1:
-                    answer[neighbor] = next_steps
-                queue.append((neighbor, current_color, next_steps))
+                queue.append((nei, color, dist + 1))
 
-        return answer
+                if ans[nei] == -1:
+                    ans[nei] = dist + 1
+
+        return ans
