@@ -97,6 +97,7 @@ class SolutionSmokeTests(unittest.TestCase):
         self.assertEqual(solve([[0, 0, 1], [1, 0, 1], [1, 1, 0]], 1), 4)
         self.assertEqual(solve([[0, 1, 0], [1, 1, 0]], 1), 3)
         self.assertEqual(solve([[0]], 0), 0)
+        self.assertEqual(solve([[0, 1, 1], [1, 1, 0]], 3), 3)
 
     def test_frog_jump(self):
         solve = load("Dynamic Programming/Frog Jump.py")["Solution"]().frogJump
