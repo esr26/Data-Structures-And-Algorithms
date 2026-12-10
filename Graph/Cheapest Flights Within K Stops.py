@@ -16,33 +16,22 @@ class Solution:
         for u, v, price in flights:
             graph[u].append((v, price))
 
-        dist = [
-            [float("inf")] * (k + 2)
-            for _ in range(n)
-        ]
-
-        dist[src][0] = 0
-        min_heap = [(0, src, 0)]
+        inf = float("inf")
+        dist = [inf] * n
+        dist[src] = 0
+        min_heap = [(0, 0, src)]
 
         while min_heap:
-            cost, city, flights_used = heapq.heappop(min_heap)
+            flights_used, cost, city = heapq.heappop(min_heap)
 
-            if cost > dist[city][flights_used]:
-                continue
-
-            if flights_used == k + 1:
+            if flights_used > k:
                 continue
 
             for nei, price in graph[city]:
                 new_cost = cost + price
-                new_flights = flights_used + 1
 
-                if new_cost < dist[nei][new_flights]:
-                    dist[nei][new_flights] = new_cost
-                    heapq.heappush(
-                        min_heap,
-                        (new_cost, nei, new_flights),
-                    )
+                if new_cost < dist[nei]:
+                    dist[nei] = new_cost
+                    heapq.heappush(min_heap, (flights_used + 1, new_cost, nei))
 
-        answer = min(dist[dst])
-        return answer if answer != float("inf") else -1
+        return dist[dst] if dist[dst] != inf else -1

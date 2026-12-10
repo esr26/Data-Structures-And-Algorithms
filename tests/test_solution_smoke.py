@@ -82,6 +82,15 @@ class SolutionSmokeTests(unittest.TestCase):
         self.assertEqual(solve(2, [[0, 1]], [0.0], 0, 1), 0.0)
         self.assertEqual(solve(1, [], [], 0, 0), 1.0)
 
+    def test_cheapest_flights_within_k_stops(self):
+        solve = load("Graph/Cheapest Flights Within K Stops.py")["Solution"]().findCheapestPrice
+        flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]]
+        self.assertEqual(solve(3, flights, 0, 2, 1), 200)
+        self.assertEqual(solve(3, flights, 0, 2, 0), 500)
+        self.assertEqual(solve(4, [[0, 1, 5], [0, 2, 1], [2, 1, 1], [1, 3, 1]], 0, 3, 1), 6)
+        self.assertEqual(solve(3, [[0, 1, 4]], 0, 2, 1), -1)
+        self.assertEqual(solve(1, [], 0, 0, 0), 0)
+
     def test_shortest_alternating_paths(self):
         solve = load("Graph/Shortest Path With Alternating Colors.py")["Solution"]().shortestAlternatingPaths
         self.assertEqual(solve(3, [[0, 1], [1, 2]], []), [0, 1, -1])
